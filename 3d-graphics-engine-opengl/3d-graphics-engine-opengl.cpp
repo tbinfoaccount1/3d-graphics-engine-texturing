@@ -16,6 +16,7 @@
 #include "obj_loader.h"
 #include "controls.h"
 #include "light.h"
+#include "benchmark.h"
 
 constexpr int kScreenWidth{ 640 };
 constexpr int kScreenHeight{ 480 };
@@ -24,6 +25,7 @@ constexpr int kScreenHeight{ 480 };
 SDL_Window* gWindow{ nullptr };
 
 SDL_GLContext glContext;
+Benchmark benchmark;
 
 // Lichtbron
 constexpr Light light{
@@ -100,6 +102,7 @@ void close()
 
 int main(int argc, char* args[])
 {
+    benchmark.startLoading();
     int exitCode{ 0 };
 
     // Fix pad errors door absolute paths te gebruiken
@@ -398,6 +401,8 @@ int main(int argc, char* args[])
         GLint ldLoc = glGetUniformLocation(programID, "ld");
         GLint lsLoc = glGetUniformLocation(programID, "ls");
 
+        benchmark.stopLoading();
+        benchmark.startMeasure();
         //Main loop
         while (quit == false)
         {
@@ -536,7 +541,9 @@ int main(int argc, char* args[])
 
             // Swap buffer naar scherm
             SDL_GL_SwapWindow(gWindow);
+            benchmark.handleFrame();
         }
+        benchmark.stopMeasure();
     }
 
     //Clean up
