@@ -165,6 +165,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="3d-graphics-engine-opengl.cpp" />
+    <ClCompile Include="benchmark.cpp" />
     <ClCompile Include="controls.cpp" />
     <ClCompile Include="obj_loader.cpp" />
     <ClCompile Include="shader_loader.cpp" />
@@ -177,6 +178,7 @@
     <None Include="vertex_shader.vert" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="benchmark.h" />
     <ClInclude Include="controls.h" />
     <ClInclude Include="light.h" />
     <ClInclude Include="obj_loader.h" />
