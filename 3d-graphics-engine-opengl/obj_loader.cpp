@@ -223,7 +223,7 @@ void loadMtlFile(const std::string& filename, std::vector<Material>& materials)
 	while (std::getline(file, line))
 	{
 		int endOfIndentation = line.find_first_not_of(" \t");
-		line = line.substr(endOfIndentation);
+		if (endOfIndentation != std::string::npos) line = line.substr(endOfIndentation);
 
 		if (line.starts_with("newmtl "))
 		{

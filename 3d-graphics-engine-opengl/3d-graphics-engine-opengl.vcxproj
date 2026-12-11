@@ -167,6 +167,7 @@
     <ClCompile Include="3d-graphics-engine-opengl.cpp" />
     <ClCompile Include="benchmark.cpp" />
     <ClCompile Include="controls.cpp" />
+    <ClCompile Include="object.cpp" />
     <ClCompile Include="obj_loader.cpp" />
     <ClCompile Include="shader_loader.cpp" />
   </ItemGroup>
@@ -181,6 +182,7 @@
     <ClInclude Include="benchmark.h" />
     <ClInclude Include="controls.h" />
     <ClInclude Include="light.h" />
+    <ClInclude Include="object.h" />
     <ClInclude Include="obj_loader.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
